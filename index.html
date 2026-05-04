@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MediCore Hospital App</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    position: fixed;
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+}
+
+.sidebar h2 {
+    color: #00d4ff;
+}
+
+.sidebar a {
+    display: block;
+    margin: 15px 0;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sidebar a:hover {
+    color: #00d4ff;
+}
+
+/* Main */
+.main {
+    margin-left: 240px;
+    padding: 30px;
+}
+
+.section {
+    display: none;
+}
+
+.active {
+    display: block;
+}
+
+/* Cards */
+.cards {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Forms */
+input {
+    padding: 10px;
+    width: 250px;
+    margin: 10px 0;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: #00d4ff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+}
+</style>
+
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MediCore</h2>
+    <a onclick="show('home')">Home</a>
+    <a onclick="show('about')">About</a>
+    <a onclick="show('signup')">Signup</a>
+    <a onclick="show('login')">Login</a>
+</div>
+
+<div class="main">
+
+<!-- HOME -->
+<div id="home" class="section active">
+    <h1>Hospital Dashboard</h1>
+    <p>Welcome to MediCore Hospital Management System</p>
+
+    <div class="cards">
+        <div class="card">Patients</div>
+        <div class="card">Doctors</div>
+        <div class="card">Appointments</div>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+    <h1>About System</h1>
+    <p>MediCore is a modern hospital management system for managing healthcare operations.</p>
+</div>
+
+<!-- SIGNUP -->
+<div id="signup" class="section">
+    <h1>Create Account</h1>
+
+    <input type="text" id="name" placeholder="Full Name"><br>
+    <input type="email" id="email" placeholder="Email"><br>
+    <input type="password" id="password" placeholder="Password"><br>
+    <button onclick="signup()">Register</button>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+    <h1>Login</h1>
+
+    <input type="email" id="loginEmail" placeholder="Email"><br>
+    <input type="password" id="loginPassword" placeholder="Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+</div>
+
+<script>
+function show(section) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(section).classList.add('active');
+}
+
+function signup() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    if (!name || !email || !password) {
+        alert("Fill all fields!");
+        return;
+    }
+
+    if (password.length < 6) {
+        alert("Password too short!");
+        return;
+    }
+
+    localStorage.setItem("user", JSON.stringify({name, email, password}));
+    alert("Account created!");
+}
+
+function login() {
+    let email = document.getElementById("loginEmail").value;
+    let password = document.getElementById("loginPassword").value;
+
+    let user = JSON.parse(localStorage.getItem("user"));
+
+    if (!user) {
+        alert("No user found!");
+        return;
+    }
+
+    if (email === user.email && password === user.password) {
+        alert("Login successful!");
+        show('home');
+    } else {
+        alert("Invalid login!");
+    }
+}
+</script>
+
+</body>
+</html>
